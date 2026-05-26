@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel 2.0 — Mockup Visual</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0b0b0f;
+    --bg2: #111116;
+    --bg3: #17171e;
+    --border: #1e1e28;
+    --border2: #2a2a38;
+    --text: #e2e2e8;
+    --text2: #888899;
+    --text3: #55556a;
+    --red: #f04b4b;
+    --red2: #c03030;
+    --red-bg: #1a0b0b;
+    --green: #22d07a;
+    --green2: #18a05a;
+    --green-bg: #0a1a10;
+    --orange: #f59e0b;
+    --orange2: #d48009;
+    --blue: #38bdf8;
+    --teal: #2dd4bf;
+    --purple: #a78bfa;
+    --yellow: #fbbf24;
+  }
+
+  body { background: var(--bg); color: var(--text); font-family: 'Inter', 'Segoe UI', sans-serif; font-size: 13px; }
+
+  /* ─── TOP BAR ─── */
+  .top-bar {
+    background: linear-gradient(135deg, #1a0606 0%, #0d0a0f 60%);
+    border-bottom: 1px solid #2a0808;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+  }
+  .regime-label { font-size: 10px; color: #c05050; text-transform: uppercase; letter-spacing: 1px; }
+  .regime-value { font-size: 18px; font-weight: 700; color: var(--red); letter-spacing: 1px; display: flex; align-items: center; gap: 8px; }
+  .regime-icon { color: var(--red); font-size: 20px; }
+  .top-indicators { display: flex; gap: 28px; }
+  .top-ind { text-align: center; }
+  .top-ind-label { font-size: 9px; letter-spacing: 1px; color: var(--text3); text-transform: uppercase; }
+  .top-ind-value { font-size: 12px; font-weight: 600; margin-top: 2px; }
+  .c-teal { color: var(--teal); }
+  .c-yellow { color: var(--yellow); }
+  .c-red { color: var(--red); }
+  .c-orange { color: var(--orange); }
+  .c-green { color: var(--green); }
+  .c-blue { color: var(--blue); }
+  .c-text2 { color: var(--text2); }
+  .c-purple { color: var(--purple); }
+
+  /* ─── METRICS BAR ─── */
+  .metrics-bar {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex;
+    gap: 32px;
+  }
+  .metric-card { flex: 1; }
+  .metric-icon { font-size: 10px; color: var(--text3); margin-bottom: 3px; }
+  .metric-label { font-size: 10px; color: var(--text2); text-transform: uppercase; letter-spacing: 0.5px; }
+  .metric-value { font-size: 20px; font-weight: 700; margin-top: 2px; }
+  .metric-sub { font-size: 11px; color: var(--text2); margin-top: 1px; }
+  .metric-divider { width: 1px; background: var(--border); align-self: stretch; }
+
+  /* ─── NAV ─── */
+  .main-nav {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    display: flex;
+    gap: 2px;
+  }
+  .nav-btn {
+    padding: 12px 18px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text2);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all .2s;
+    letter-spacing: 0.3px;
+  }
+  .nav-btn:hover { color: var(--text); }
+  .nav-btn.active { color: var(--teal); border-bottom-color: var(--teal); }
+
+  /* ─── CONTENT ─── */
+  .content { padding: 16px 20px; }
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ─── PAGE 1: MAPA DOS TUBARÕES ─── */
+  .section-title {
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .section-sub { font-size: 11px; color: var(--text2); margin-bottom: 14px; display: flex; align-items: center; gap: 6px; }
+  .timer { background: #1a1a28; border: 1px solid var(--border2); padding: 2px 7px; border-radius: 4px; font-size: 11px; color: var(--teal); font-variant-numeric: tabular-nums; }
+  .two-col { display: grid; grid-template-columns: 1fr 340px; gap: 14px; }
+  .card { background: var(--bg3); border: 1px solid var(--border); border-radius: 8px; }
+  .card-header {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .liq-stats { display: flex; gap: 20px; padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 11px; }
+  .liq-stat-label { color: var(--text2); }
+  .liq-stat-value { font-weight: 600; margin-left: 6px; }
+  .liq-map { height: 200px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .liq-map-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, #0b0b0f 0%, #0d0b14 50%, #0b0b0f 100%);
+  }
+  .liq-bar-container { position: relative; width: 100%; height: 100%; display: flex; align-items: flex-end; padding: 10px; gap: 2px; }
+  .liq-bar { flex: 1; border-radius: 2px 2px 0 0; opacity: 0.7; transition: opacity .2s; }
+  .liq-bar:hover { opacity: 1; }
+  .price-line { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--orange); }
+  .price-tag { position: absolute; right: 8px; background: var(--orange); color: #000; padding: 1px 6px; border-radius: 3px; font-size: 10px; font-weight: 700; }
+  .anomaly-table { width: 100%; }
+  .anomaly-header { display: grid; grid-template-columns: 1fr 80px 80px 110px; padding: 8px 14px; font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid var(--border); }
+  .anomaly-row { display: grid; grid-template-columns: 1fr 80px 80px 110px; padding: 10px 14px; border-bottom: 1px solid var(--border); align-items: center; }
+  .anomaly-row:hover { background: rgba(255,255,255,.02); }
+  .anomaly-asset { font-weight: 600; font-size: 13px; display: flex; align-items: center; gap: 6px; }
+  .anomaly-badge { width: 8px; height: 8px; border-radius: 50%; }
+  .vol-badge { background: var(--orange); padding: 1px 6px; border-radius: 3px; font-size: 10px; font-weight: 700; color: #000; cursor: pointer; }
+  .alert-badge { font-size: 10px; color: var(--text3); }
+
+  /* ─── PAGE 2: GATILHO TÁTICO ─── */
+  .sub-tabs { display: flex; gap: 4px; margin-bottom: 14px; }
+  .sub-tab {
+    padding: 7px 16px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    color: var(--text2);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sub-tab.active-long { background: rgba(34,208,122,.1); border-color: var(--green); color: var(--green); }
+  .sub-tab.active-short { background: rgba(240,75,75,.1); border-color: var(--red); color: var(--red); }
+  .sub-tab.active-lat { background: rgba(251,191,36,.1); border-color: var(--yellow); color: var(--yellow); }
+  .tab-count { background: rgba(255,255,255,.1); padding: 0 6px; border-radius: 10px; font-size: 10px; }
+  .data-table { width: 100%; border-collapse: collapse; background: var(--bg3); border-radius: 8px; overflow: hidden; }
+  .data-table th { padding: 9px 12px; text-align: left; font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid var(--border); font-weight: 500; }
+  .data-table td { padding: 11px 12px; border-bottom: 1px solid var(--border); }
+  .data-table tr:hover td { background: rgba(255,255,255,.015); }
+  .score-badge { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+  .score-high { background: #0d2d1a; color: var(--green); border: 1px solid var(--green2); }
+  .score-low { background: #1a0d0d; color: var(--red); border: 1px solid var(--red2); }
+  .score-mid { background: #1a1500; color: var(--yellow); border: 1px solid var(--orange2); }
+  .asset-name { font-weight: 600; font-size: 13px; }
+  .asset-pair { font-size: 10px; color: var(--text3); margin-top: 1px; }
+  .thumb-btns { display: flex; gap: 4px; }
+  .thumb-btn { width: 26px; height: 26px; border-radius: 5px; border: 1px solid var(--border2); background: transparent; color: var(--text3); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 13px; }
+  .thumb-btn:hover { background: var(--bg); }
+  .phase-badge { padding: 3px 8px; border-radius: 4px; font-size: 10px; font-weight: 600; letter-spacing: 0.3px; }
+  .phase-range { background: #0d1525; color: var(--blue); border: 1px solid #1a2a40; }
+  .phase-dist { background: #251008; color: var(--orange); border: 1px solid #402010; }
+  .phase-acc { background: #0a1a0d; color: var(--green); border: 1px solid #1a3020; }
+  .ctx-badge { font-size: 11px; color: var(--text2); display: flex; align-items: center; gap: 4px; }
+  .ctx-bull { color: var(--green); }
+  .ctx-bear { color: var(--red); }
+  .daily-input { background: transparent; border: none; color: var(--text3); font-size: 11px; width: 100px; cursor: text; font-family: inherit; }
+  .daily-input::placeholder { color: var(--text3); }
+  .act-btn { background: var(--orange); color: #000; border: none; padding: 6px 12px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .act-btn:hover { background: var(--orange2); }
+  .chart-btn { background: transparent; border: 1px solid var(--border2); color: var(--text3); padding: 5px 8px; border-radius: 5px; cursor: pointer; font-size: 11px; }
+
+  /* ─── PAGE 3: TABELA DE ATIVOS ─── */
+  .table-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 12px; }
+  .search-box { background: var(--bg3); border: 1px solid var(--border); border-radius: 6px; padding: 7px 12px; color: var(--text); font-size: 12px; width: 220px; outline: none; font-family: inherit; }
+  .search-box::placeholder { color: var(--text3); }
+  .search-box:focus { border-color: var(--teal); }
+  .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .live-label { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--green); }
+  .range-dots { display: flex; gap: 3px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--border2); }
+  .dot.red { background: var(--red); }
+  .dot.orange { background: var(--orange); }
+  .rsi-cell { font-variant-numeric: tabular-nums; }
+  .rsi-up { color: var(--green); }
+  .rsi-down { color: var(--red); }
+  .rsi-neutral { color: var(--text2); }
+  .oi-up { color: var(--green); font-size: 12px; }
+  .oi-down { color: var(--red); font-size: 12px; }
+  .price-live { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .pct-pos { color: var(--green); font-weight: 600; }
+  .pct-neg { color: var(--red); font-weight: 600; }
+  .star { color: var(--yellow); font-size: 14px; }
+
+  /* ─── PAGE 4: FORÇA RELATIVA ─── */
+  .fr-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .fr-title { font-size: 13px; font-weight: 600; }
+  .fr-sub { font-size: 11px; color: var(--text2); margin-bottom: 16px; }
+  .tf-buttons { display: flex; gap: 4px; }
+  .tf-btn { padding: 5px 12px; border-radius: 5px; border: 1px solid var(--border); background: transparent; color: var(--text2); font-size: 11px; cursor: pointer; font-family: inherit; }
+  .tf-btn.active { background: rgba(56,189,248,.15); border-color: var(--blue); color: var(--blue); }
+  .btc-ref { background: rgba(56,189,248,.1); border: 1px solid var(--blue); border-radius: 6px; padding: 5px 12px; font-size: 12px; color: var(--blue); font-weight: 600; }
+  .rank-num { color: var(--text3); font-size: 12px; text-align: center; }
+
+  /* ─── LATERAL (mercado lateral) page ─── */
+  .quality-badge { padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+  .qual-100 { background: #0d2d1a; color: var(--green); }
+  .qual-80 { background: rgba(34,208,122,.08); color: var(--green2); }
+  .zone-badge { padding: 2px 7px; border-radius: 4px; font-size: 10px; font-weight: 600; }
+  .zone-low { background: rgba(34,208,122,.15); color: var(--green); }
+  .zone-high { background: rgba(240,75,75,.15); color: var(--red); }
+  .range-text { font-size: 11px; color: var(--text2); font-variant-numeric: tabular-nums; }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+  /* watermark */
+  .watermark { position: fixed; bottom: 12px; right: 16px; font-size: 10px; color: var(--text3); opacity: 0.5; pointer-events: none; }
+</style>
+</head>
+<body>
+
+<!-- ─── TOP BAR ─────────────────────────────── -->
+<div class="top-bar">
+  <div>
+    <div class="regime-label">Regime Atual</div>
+    <div class="regime-value">
+      <span class="regime-icon">↘</span>
+      RISK-OFF (BAIXA)
+    </div>
+  </div>
+  <div class="top-indicators">
+    <div class="top-ind"><div class="top-ind-label">Ambiente</div><div class="top-ind-value c-teal">TREND</div></div>
+    <div class="top-ind"><div class="top-ind-label">Volatilidade</div><div class="top-ind-value c-yellow">NORMAL</div></div>
+    <div class="top-ind"><div class="top-ind-label">Pressão</div><div class="top-ind-value c-red">BEARISH</div></div>
+    <div class="top-ind"><div class="top-ind-label">Breadth</div><div class="top-ind-value c-orange">WEAK</div></div>
+    <div class="top-ind"><div class="top-ind-label">Stress</div><div class="top-ind-value c-text2">NORMAL</div></div>
+  </div>
+</div>
+
+<!-- ─── METRICS BAR ──────────────────────────── -->
+<div class="metrics-bar">
+  <div class="metric-card">
+    <div class="metric-icon">↗ BTC TREND</div>
+    <div class="metric-value c-red">DOWN</div>
+  </div>
+  <div class="metric-divider"></div>
+  <div class="metric-card">
+    <div class="metric-icon">📊 BTC PREÇO (ABERTURA)</div>
+    <div class="metric-value" style="font-size:17px">US$ 81.090,00</div>
+    <div class="metric-sub c-red">-2,49%</div>
+  </div>
+  <div class="metric-divider"></div>
+  <div class="metric-card">
+    <div class="metric-icon">◎ DOMINÂNCIA BTC</div>
+    <div class="metric-value c-teal" style="font-size:17px">58,37%</div>
+    <div class="metric-sub c-text2">Trend: Subindo</div>
+  </div>
+  <div class="metric-divider"></div>
+  <div class="metric-card">
+    <div class="metric-icon">⇄ ROTAÇÃO DE CAPITAL</div>
+    <div class="metric-value" style="font-size:15px;color:#888">Sem Destaque</div>
+    <div class="metric-sub c-text2">Nenhum setor lidera</div>
+  </div>
+</div>
+
+<!-- ─── MAIN NAV ─────────────────────────────── -->
+<div class="main-nav">
+  <div class="nav-btn active" onclick="showPage('p1',this)">🦈 Mapa dos Tubarões</div>
+  <div class="nav-btn" onclick="showPage('p2',this)">⚡ Gatilho Tático</div>
+  <div class="nav-btn" onclick="showPage('p3',this)">📊 Tabela de Ativos</div>
+  <div class="nav-btn" onclick="showPage('p4',this)">💪 Força Relativa vs BTC</div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!--  PAGE 1 — MAPA DOS TUBARÕES               -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="content">
+<div id="p1" class="page active">
+  <div class="section-title">🔥 Mapa dos Tubarões</div>
+  <div class="section-sub">
+    Liquidações Institucionais (Ao Vivo) + Anomalias de Volume
+    <span class="timer">13s</span><span class="timer">52s</span>
+  </div>
+
+  <div class="two-col">
+    <!-- Mapa de Liquidações -->
+    <div class="card">
+      <div class="card-header">
+        <span>🗺️ Mapa de Liquidações — BTC &nbsp;<span style="color:var(--text3);font-weight:400;font-size:11px">24h</span></span>
+        <span style="color:var(--blue);font-size:11px;cursor:pointer">↗ Abrir Coinglass</span>
+      </div>
+      <div class="liq-stats">
+        <span><span class="liq-stat-label">24h Volume</span><span class="liq-stat-value c-teal">$198,7B</span><span class="c-red" style="font-size:10px;margin-left:4px">-0,63%</span></span>
+        <span><span class="liq-stat-label">Open Interest</span><span class="liq-stat-value c-teal">$131,3B</span><span class="c-red" style="font-size:10px;margin-left:4px">-2,66%</span></span>
+        <span><span class="liq-stat-label">24h Liquidação</span><span class="liq-stat-value c-orange">$421M</span><span class="c-green" style="font-size:10px;margin-left:4px">+70,82%</span></span>
+        <span><span class="liq-stat-label">Long/Short</span><span class="liq-stat-value" style="color:var(--text)">49,52% / 50,48%</span></span>
+      </div>
+      <div class="liq-map">
+        <div class="liq-map-bg"></div>
+        <div class="liq-bar-container">
+          <!-- Geração de barras do heatmap (simulação visual) -->
+          <script>
+            const heights = [20,25,18,30,22,15,28,35,40,30,22,18,25,20,16,28,32,38,45,55,70,85,65,50,40,35,28,22,18,15,20,25,30,35,28,22,18,25,20,16,15,18,22,25,20,16,18,22,25,20,55,80,65,45,35,28,22,18,25,20,16,15,18,22];
+            const colors = heights.map(h => h > 60 ? '#c03030' : h > 40 ? '#803020' : h > 25 ? '#1a3060' : '#112040');
+            document.write(heights.map((h,i) => `<div class="liq-bar" style="height:${h}%;background:${colors[i]}"></div>`).join(''));
+          </script>
+          <div class="price-line" style="bottom:45%">
+            <div class="price-tag" style="bottom:2px">81.090</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Anomalias de Volume -->
+    <div class="card">
+      <div class="card-header">
+        <span>🔥 Anomalias de Volume</span>
+        <span style="color:var(--text3);font-size:11px">5 alertas</span>
+      </div>
+      <div class="anomaly-table">
+        <div class="anomaly-header">
+          <span>Ativo</span><span>Volume</span><span>Δ 15m</span><span>Ação</span>
+        </div>
+        <div class="anomaly-row">
+          <div class="anomaly-asset"><div class="anomaly-badge" style="background:var(--red)"></div>COPPER</div>
+          <div class="c-text2">701,6x</div>
+          <div class="c-red">-0,10%</div>
+          <div><button class="act-btn">⚡ Operar</button></div>
+        </div>
+        <div class="anomaly-row">
+          <div class="anomaly-asset"><div class="anomaly-badge" style="background:var(--red)"></div>OPG</div>
+          <div class="c-text2">533,5x</div>
+          <div class="c-red">-0,62%</div>
+          <div><button class="act-btn">⚡ Operar</button></div>
+        </div>
+        <div class="anomaly-row">
+          <div class="anomaly-asset"><div class="anomaly-badge" style="background:var(--red)"></div>币安人生</div>
+          <div class="c-text2">521,2x</div>
+          <div class="c-red">-0,63%</div>
+          <div><button class="act-btn">⚡ Operar</button></div>
+        </div>
+        <div class="anomaly-row">
+          <div class="anomaly-asset"><div class="anomaly-badge" style="background:var(--green)"></div>COOKIE</div>
+          <div class="c-text2">509,9x</div>
+          <div class="c-green">+8,12%</div>
+          <div><button class="act-btn">⚡ Operar</button></div>
+        </div>
+        <div class="anomaly-row">
+          <div class="anomaly-asset"><div class="anomaly-badge" style="background:var(--red)"></div>DODOX</div>
+          <div class="c-text2">454,6x</div>
+          <div class="c-red">-0,25%</div>
+          <div><button class="act-btn">⚡ Operar</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!--  PAGE 2 — GATILHO TÁTICO                  -->
+<!-- ═══════════════════════════════════════════ -->
+<div id="p2" class="page">
+  <div class="section-title">⚡ Gatilho Tático</div>
+  <div class="section-sub">
+    Oportunidades de alta qualidade na nuvem
+    <span class="timer">1h 57m 20s</span>
+  </div>
+
+  <div class="sub-tabs">
+    <div class="sub-tab active-long" onclick="showGatilho('g-long',this,'active-long')">↗ Long <span class="tab-count">30</span></div>
+    <div class="sub-tab" onclick="showGatilho('g-short',this,'active-short')" style="border-color:var(--border);color:var(--text2)">↘ Short <span class="tab-count">30</span></div>
+    <div class="sub-tab" onclick="showGatilho('g-lat',this,'active-lat')" style="border-color:var(--border);color:var(--text2)">⇔ Mercado Lateral <span class="tab-count">30</span></div>
+    <div class="sub-tab" style="border-color:var(--border);color:var(--text2)">🧠 Sentimentum <span class="tab-count">0</span></div>
+  </div>
+
+  <!-- Long -->
+  <div id="g-long">
+    <div style="font-size:12px;color:var(--green);font-weight:600;margin-bottom:10px">↗ Top Long (Viés de Alta)</div>
+    <table class="data-table" style="border-radius:8px;border:1px solid var(--border)">
+      <thead>
+        <tr>
+          <th>Score</th><th>Ativo</th><th>Avaliação</th><th>Diário</th><th>Fase</th><th>Contexto</th><th></th><th>Ação</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="score-badge score-high">88</div></td>
+          <td><div class="asset-name">TRIA</div><div class="asset-pair">USDT</div></td>
+          <td><div class="thumb-btns"><button class="thumb-btn">👍</button><button class="thumb-btn">👎</button></div></td>
+          <td><input class="daily-input" placeholder="Anotações..."></td>
+          <td><span class="phase-badge phase-dist">DISTRIBUTION_HINT</span></td>
+          <td><span class="ctx-badge">🐂<span class="ctx-bull"> BULL (SQUEEZE)</span></span></td>
+          <td><button class="chart-btn">📈</button></td>
+          <td><button class="act-btn">⚡ Operar Ativo</button></td>
+        </tr>
+        <tr>
+          <td><div class="score-badge score-high">88</div></td>
+          <td><div class="asset-name">CYS</div><div class="asset-pair">USDT</div></td>
+          <td><div class="thumb-btns"><button class="thumb-btn">👍</button><button class="thumb-btn">👎</button></div></td>
+          <td><input class="daily-input" placeholder="Anotações..."></td>
+          <td><span class="phase-badge phase-range">RANGE</span></td>
+          <td><span class="ctx-badge">🐂<span class="ctx-bull"> BULL</span></span></td>
+          <td><button class="chart-btn">📈</button></td>
+          <td><button class="act-btn">⚡ Operar Ativo</button></td>
+        </tr>
+        <tr>
+          <td><div class="score-badge score-high">88</div></td>
+          <td><div class="asset-name">GPS</div><div class="asset-pair">USDT</div></td>
+          <td><div class="thumb-btns"><button class="thumb-btn">👍</button><button class="thumb-btn">👎</button></div></td>
+          <td><input class="daily-input" placeholder="Anotações..."></td>
+          <td><span class="phase-badge phase-range">RANGE</span></td>
+          <td><span class="ctx-badge">🐂<span class="ctx-bull"> BULL</span></span></td>
+          <td><button class="chart-btn">📈</button></td>
+          <td><button class="act-btn">⚡ Operar Ativo</button></td>
+        </tr>
+        <tr>
+          <td><div class="score-badge score-high">87</div></td>
+          <td><div class="asset-name">BEAT</div><div class="asset-pair">USDT</div></td>
+          <td><div class="thumb-btns"><button class="thumb-btn">👍</button><button class="thumb-btn">👎</button></div></td>
+          <td><input class="daily-input" placeholder="Anotações..."></td>
+          <td><span class="phase-badge phase-range">RANGE</span></td>
+          <td><span class="ctx-badge">🐂<span class="ctx-bull"> BULL</span></span></td>
+          <td><button class="chart-btn">📈</button></td>
+          <td><button class="act-btn">⚡ Operar Ativo</button></td>
+        </tr>
+        <tr>
+          <td><div class="score-badge score-high">87</div></td>
+          <td><div class="asset-name">BABY</div><div class="asset-pair">USDT</div></td>
+          <td><div class="thumb-btns"><button class="thumb-btn">👍</button><button class="thumb-btn">👎</button></div></td>
+          <td><input class="daily-input" placeholder="Anotações..."></td>
+          <td><span class="phase-badge phase-range">RANGE</span></td>
+          <td><span class="ctx-badge">🐂<span class="ctx-bull"> BULL (SQUEEZE)</span></span></td>
+          <td><button class="chart-btn">📈</button></td>
+          <td><button class="act-btn">⚡ Operar Ativo</button></td>
+        </tr>
+        <tr>
+          <td><div class="score-badge score-high">85</div></td>
+          <td><div class="asset-name">KITE</div><div class="asset-pair">USDT</div></td>
+          <td><div class="thumb-btns"><button class="thumb-btn">👍</button><button class="thumb-btn">👎</button></div></td>
+          <td><input class="daily-input" placeholder="Anotações..."></td>
+          <td><span class="phase-badge phase-range">RANGE</span></td>
+          <td><span class="ctx-badge">🐂<span class="ctx-bull"> BULL (SQUEEZE)</span></span></td>
+          <td><button class="chart-btn">📈</button></td>
+          <td><button class="act-btn">⚡ Operar Ativo</button></td>
+        </tr>
+        <tr>
+          <td><div class="score-badge score-high">84</div></td>
+          <td><div class="asset-name">VELVET</div><div class="asset-pair">USDT</div></td>
+          <td><div class="thumb-btns"><button class="thumb-btn">👍</button><button class="thumb-btn">👎</button></div></td>
+          <td><input class="daily-input" placeholder="Anotações..."></td>
+          <td><span class="phase-badge phase-range">RANGE</span></td>
+          <td><span class="ctx-badge">🐂<span class="ctx-bull"> BULL</span></span></td>
+          <td><button class="chart-btn">📈</button></td>
+          <td><button class="act-btn">⚡ Operar Ativo</button></td>
+        </tr>
+        <tr>
+          <td><div class="score-badge score-high">82</div></td>
+          <td><div class="asset-name">HYPE</div><div class="asset-pair">USDT</div></td>
+          <td><div class="thumb-btns"><button class="thumb-btn">👍</button><button class="thumb-btn">👎</button></div></td>
+          <td><input class="daily-input" placeholder="Anotações..."></td>
+          <td><span class="phase-badge phase-range">RANGE</span></td>
+          <td><span class="ctx-badge">🐂<span class="ctx-bull"> BULL</span></span></td>
+          <td><button class="chart-btn">📈</button></td>
+          <td><button class="act-btn">⚡ Operar Ativo</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Short (hidden) -->
+  <div id="g-short" style="display:none">
+    <div style="font-size:12px;color:var(--red);font-weight:600;margin-bottom:10px">↘ Top Short (Viés de Baixa)</div>
+    <table class="data-table" style="border-radius:8px;border:1px solid var(--border)">
+      <thead>
+        <tr><th>Score</th><th>Ativo</th><th>Avaliação</th><th>Diário</th><th>Fase</th><th>Contexto</th><th></th><th>Ação</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><div class="score-badge score-low">35</div></td><td><div class="asset-name">AZTEC</div><div class="asset-pair">USDT</div></td><td><div class="thumb-btns"><button class="thumb-btn">👍</button><button class="thumb-btn">👎</button></div></td><td><input class="daily-input" placeholder="Anotações..."></td><td><span class="phase-badge phase-acc">ACCUMULATION_HINT</span></td><td><span class="ctx-badge">🐻<span class="ctx-bear"> BEAR (SQUEEZE)</span></span></td><td><button class="chart-btn">📈</button></td><td><button class="act-btn">⚡ Operar Ativo</button></td></tr>
+        <tr><td><div class="score-badge score-low">34</div></td><td><div class="asset-name">SOL</div><div class="asset-pair">USDT</div></td><td><div class="thumb-btns"><button class="thumb-btn">👍</button><button class="thumb-btn">👎</button></div></td><td><input class="daily-input" placeholder="Anotações..."></td><td><span class="phase-badge phase-range">RANGE</span></td><td><span class="ctx-badge">🐻<span class="ctx-bear"> BEAR (SQUEEZE)</span></span></td><td><button class="chart-btn">📈</button></td><td><button class="act-btn">⚡ Operar Ativo</button></td></tr>
+        <tr><td><div class="score-badge score-low">34</div></td><td><div class="asset-name">HOLO</div><div class="asset-pair">USDT</div></td><td><div class="thumb-btns"><button class="thumb-btn">👍</button><button class="thumb-btn">👎</button></div></td><td><input class="daily-input" placeholder="Anotações..."></td><td><span class="phase-badge phase-range">RANGE</span></td><td><span class="ctx-badge">🐻<span class="ctx-bear"> BEAR (SQUEEZE)</span></span></td><td><button class="chart-btn">📈</button></td><td><button class="act-btn">⚡ Operar Ativo</button></td></tr>
+        <tr><td><div class="score-badge score-low">34</div></td><td><div class="asset-name">WIF</div><div class="asset-pair">USDT</div></td><td><div class="thumb-btns"><button class="thumb-btn">👍</button><button class="thumb-btn">👎</button></div></td><td><input class="daily-input" placeholder="Anotações..."></td><td><span class="phase-badge phase-range">RANGE</span></td><td><span class="ctx-badge">🐻<span class="ctx-bear"> BEAR (SQUEEZE)</span></span></td><td><button class="chart-btn">📈</button></td><td><button class="act-btn">⚡ Operar Ativo</button></td></tr>
+        <tr><td><div class="score-badge score-low">34</div></td><td><div class="asset-name">TIA</div><div class="asset-pair">USDT</div></td><td><div class="thumb-btns"><button class="thumb-btn">👍</button><button class="thumb-btn">👎</button></div></td><td><input class="daily-input" placeholder="Anotações..."></td><td><span class="phase-badge phase-range">RANGE</span></td><td><span class="ctx-badge">🐻<span class="ctx-bear"> BEAR (SQUEEZE)</span></span></td><td><button class="chart-btn">📈</button></td><td><button class="act-btn">⚡ Operar Ativo</button></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Mercado Lateral (hidden) -->
+  <div id="g-lat" style="display:none">
+    <div style="font-size:12px;color:var(--yellow);font-weight:600;margin-bottom:10px">⇔ Mercado Lateral</div>
+    <table class="data-table" style="border-radius:8px;border:1px solid var(--border)">
+      <thead>
+        <tr><th>Ativo</th><th>Avaliação</th><th>Diário</th><th>Quality</th><th>Largura</th><th>Zona</th><th>Playbook</th><th>Range</th><th>Ação</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><div class="asset-name">MLN</div><div class="asset-pair">USDT</div></td><td><div class="thumb-btns"><button class="thumb-btn">👍</button><button class="thumb-btn">👎</button></div></td><td><input class="daily-input" placeholder="Anotações..."></td><td><span class="quality-badge qual-100">100</span></td><td class="c-text2">35,37%</td><td><span class="zone-badge zone-low">NearLow</span></td><td style="font-size:11px;color:var(--green)">FADE_LOW</td><td class="range-text">2,9180 – 3,9950</td><td><button class="act-btn">⚡ Operar Ativo</button></td></tr>
+        <tr><td><div class="asset-name">TSM</div><div class="asset-pair">USDT</div></td><td><div class="thumb-btns"><button class="thumb-btn">👍</button><button class="thumb-btn">👎</button></div></td><td><input class="daily-input" placeholder="Anotações..."></td><td><span class="quality-badge qual-100">100</span></td><td class="c-text2">5,10%</td><td><span class="zone-badge zone-low">NearLow</span></td><td style="font-size:11px;color:var(--green)">FADE_LOW</td><td class="range-text">401,46 – 422,08</td><td><button class="act-btn">⚡ Operar Ativo</button></td></tr>
+        <tr><td><div class="asset-name">POLYX</div><div class="asset-pair">USDT</div></td><td><div class="thumb-btns"><button class="thumb-btn">👍</button><button class="thumb-btn">👎</button></div></td><td><input class="daily-input" placeholder="Anotações..."></td><td><span class="quality-badge qual-80">80</span></td><td class="c-text2">19,88%</td><td><span class="zone-badge zone-low">NearLow</span></td><td style="font-size:11px;color:var(--green)">FADE_LOW</td><td class="range-text">0,0534 – 0,0642</td><td><button class="act-btn">⚡ Operar Ativo</button></td></tr>
+        <tr><td><div class="asset-name">MANTA</div><div class="asset-pair">USDT</div></td><td><div class="thumb-btns"><button class="thumb-btn">👍</button><button class="thumb-btn">👎</button></div></td><td><input class="daily-input" placeholder="Anotações..."></td><td><span class="quality-badge qual-80">80</span></td><td class="c-text2">18,19%</td><td><span class="zone-badge zone-low">NearLow</span></td><td style="font-size:11px;color:var(--green)">FADE_LOW</td><td class="range-text">0,0767 – 0,0910</td><td><button class="act-btn">⚡ Operar Ativo</button></td></tr>
+        <tr><td><div class="asset-name">KERNEL</div><div class="asset-pair">USDT</div></td><td><div class="thumb-btns"><button class="thumb-btn">👍</button><button class="thumb-btn">👎</button></div></td><td><input class="daily-input" placeholder="Anotações..."></td><td><span class="quality-badge qual-80">80</span></td><td class="c-text2">13,45%</td><td><span class="zone-badge zone-low">NearLow</span></td><td style="font-size:11px;color:var(--green)">FADE_LOW</td><td class="range-text">0,0633 – 0,0719</td><td><button class="act-btn">⚡ Operar Ativo</button></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!--  PAGE 3 — TABELA DE ATIVOS                -->
+<!-- ═══════════════════════════════════════════ -->
+<div id="p3" class="page">
+  <div class="table-header">
+    <div style="display:flex;gap:8px;align-items:center">
+      <input class="search-box" placeholder="🔍  Buscar (ex: BTC, SOL...)">
+      <div class="sub-tabs" style="margin:0">
+        <div class="sub-tab active-long" style="padding:6px 14px">Overview</div>
+        <div class="sub-tab" style="padding:6px 14px;border-color:var(--border);color:var(--text2)">↗ Setups Long</div>
+        <div class="sub-tab" style="padding:6px 14px;border-color:var(--border);color:var(--text2)">↘ Setups Short</div>
+      </div>
+    </div>
+    <div class="live-label"><div class="live-dot"></div> LIVE</div>
+  </div>
+
+  <table class="data-table" style="border-radius:8px;border:1px solid var(--border);font-size:12px">
+    <thead>
+      <tr>
+        <th>Ações</th><th>Symbol</th><th>Avaliação</th><th>Diário</th>
+        <th>Price % 1D</th><th>Range 1D</th>
+        <th>OI 5M</th><th>LSR 5M</th>
+        <th>RSI 15M</th><th>RSI 30M</th><th>RSI 1H</th><th>RSI 2H</th><th>RSI 4H</th><th>RSI 1D</th>
+        <th>Price (Live)</th><th>Vol 24H</th><th>Exp BTC</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="star">★</span> <button class="chart-btn">📈</button></td>
+        <td><div class="asset-name">BTC <span style="color:var(--text3);font-size:10px">USDT</span></div></td>
+        <td><div class="thumb-btns"><button class="thumb-btn">👍</button><button class="thumb-btn">👎</button></div></td>
+        <td><input class="daily-input" placeholder="Anotações..."></td>
+        <td class="pct-neg">-2,59%</td>
+        <td><div class="range-dots"><div class="dot red"></div><div class="dot red"></div><div class="dot red"></div><div class="dot red"></div></div></td>
+        <td class="oi-down">↓</td><td class="oi-up">↑</td>
+        <td class="rsi-cell rsi-down">34,6</td><td class="rsi-cell rsi-down">31,3</td><td class="rsi-cell rsi-down">35,2</td><td class="rsi-cell rsi-down">39,6</td><td class="rsi-cell rsi-neutral">48,1</td><td class="rsi-cell rsi-neutral">59,0</td>
+        <td class="price-live">78.952,200</td><td class="c-text2">12.440B</td><td class="c-text2">—</td>
+      </tr>
+      <tr>
+        <td><button class="chart-btn">📈</button></td>
+        <td><div class="asset-name">STORJ <span style="color:var(--text3);font-size:10px">USDT</span></div></td>
+        <td><div class="thumb-btns"><button class="thumb-btn">👍</button><button class="thumb-btn">👎</button></div></td>
+        <td><input class="daily-input" placeholder="Anotações..."></td>
+        <td class="pct-pos">+27,29%</td>
+        <td><div class="range-dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div></td>
+        <td class="oi-down">↓</td><td class="oi-up">↑</td>
+        <td class="rsi-cell rsi-up">65,8</td><td class="rsi-cell rsi-up">76,2</td><td class="rsi-cell rsi-up">78,7</td><td class="rsi-cell rsi-up">76,3</td><td class="rsi-cell rsi-up">80,7</td><td class="rsi-cell rsi-neutral">50,0</td>
+        <td class="price-live">0,13760</td><td class="c-text2">165,7M</td><td class="c-text2">27,2x</td>
+      </tr>
+      <tr>
+        <td><button class="chart-btn">📈</button></td>
+        <td><div class="asset-name">GPS <span style="color:var(--text3);font-size:10px">USDT</span></div></td>
+        <td><div class="thumb-btns"><button class="thumb-btn">👍</button><button class="thumb-btn">👎</button></div></td>
+        <td><input class="daily-input" placeholder="Anotações..."></td>
+        <td class="pct-pos">+10,60%</td>
+        <td><div class="range-dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div></td>
+        <td class="oi-down">↓</td><td class="oi-down">↓</td>
+        <td class="rsi-cell rsi-neutral">55,6</td><td class="rsi-cell rsi-neutral">59,3</td><td class="rsi-cell rsi-up">67,5</td><td class="rsi-cell rsi-up">71,5</td><td class="rsi-cell rsi-up">70,1</td><td class="rsi-cell rsi-neutral">50,0</td>
+        <td class="price-live">0,00882</td><td class="c-text2">25,0M</td><td class="c-text2">9,9x</td>
+      </tr>
+      <tr>
+        <td><button class="chart-btn">📈</button></td>
+        <td><div class="asset-name">MLN <span style="color:var(--text3);font-size:10px">USDT</span></div></td>
+        <td><div class="thumb-btns"><button class="thumb-btn">👍</button><button class="thumb-btn">👎</button></div></td>
+        <td><input class="daily-input" placeholder="Anotações..."></td>
+        <td class="pct-neg">-9,65%</td>
+        <td><div class="range-dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div></td>
+        <td class="oi-up">↑</td><td class="oi-up">↑</td>
+        <td class="rsi-cell rsi-neutral">50,7</td><td class="rsi-cell rsi-neutral">48,1</td><td class="rsi-cell rsi-neutral">48,6</td><td class="rsi-cell rsi-neutral">50,3</td><td class="rsi-cell rsi-neutral">50,7</td><td class="rsi-cell rsi-neutral">50,0</td>
+        <td class="price-live">3,070</td><td class="c-text2">100,7M</td><td class="c-text2">5,2x</td>
+      </tr>
+      <tr>
+        <td><button class="chart-btn">📈</button></td>
+        <td><div class="asset-name">HYPE <span style="color:var(--text3);font-size:10px">USDT</span></div></td>
+        <td><div class="thumb-btns"><button class="thumb-btn">👍</button><button class="thumb-btn">👎</button></div></td>
+        <td><input class="daily-input" placeholder="Anotações..."></td>
+        <td class="pct-neg">-0,57%</td>
+        <td><div class="range-dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div></td>
+        <td class="oi-down">↓</td><td class="oi-up">↑</td>
+        <td class="rsi-cell rsi-down">40,2</td><td class="rsi-cell rsi-neutral">41,2</td><td class="rsi-cell rsi-neutral">47,5</td><td class="rsi-cell rsi-neutral">53,3</td><td class="rsi-cell rsi-neutral">55,8</td><td class="rsi-cell rsi-neutral">50,0</td>
+        <td class="price-live">43,872</td><td class="c-text2">1.579,4M</td><td class="c-text2">5,0x</td>
+      </tr>
+      <tr>
+        <td><button class="chart-btn">📈</button></td>
+        <td><div class="asset-name">RUNE <span style="color:var(--text3);font-size:10px">USDT</span></div></td>
+        <td><div class="thumb-btns"><button class="thumb-btn">👍</button><button class="thumb-btn">👎</button></div></td>
+        <td><input class="daily-input" placeholder="Anotações..."></td>
+        <td class="pct-neg">-14,71%</td>
+        <td><div class="range-dots"><div class="dot red"></div><div class="dot red"></div><div class="dot red"></div><div class="dot"></div></div></td>
+        <td class="oi-down">↓</td><td class="oi-up">↑</td>
+        <td class="rsi-cell rsi-down">34,0</td><td class="rsi-cell rsi-down">31,6</td><td class="rsi-cell rsi-down">26,3</td><td class="rsi-cell rsi-down">24,3</td><td class="rsi-cell rsi-down">20,8</td><td class="rsi-cell rsi-neutral">50,0</td>
+        <td class="price-live">0,50160</td><td class="c-text2">34,5M</td><td class="c-text2">5,8x</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!--  PAGE 4 — FORÇA RELATIVA vs BTC           -->
+<!-- ═══════════════════════════════════════════ -->
+<div id="p4" class="page">
+  <div class="fr-header">
+    <div>
+      <div class="fr-title">💪 FORÇA RELATIVA · vs BTC</div>
+      <div class="fr-sub">Pares mais fortes contra Bitcoin · 1D</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="tf-buttons">
+        <button class="tf-btn">15m</button>
+        <button class="tf-btn">1h</button>
+        <button class="tf-btn">4h</button>
+        <button class="tf-btn active">1D</button>
+        <button class="tf-btn">1W</button>
+      </div>
+      <div class="btc-ref">BTC +0,31%</div>
+    </div>
+  </div>
+
+  <table class="data-table" style="border-radius:8px;border:1px solid var(--border)">
+    <thead>
+      <tr>
+        <th>#</th><th>Símbolo</th><th>Preço</th><th>Var % TF</th><th>BTC % TF</th><th>Δ vs BTC</th><th>RSI</th><th>FR</th><th>Vol 24h</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="rank-num">1</td>
+        <td><div class="asset-name">IRYS<span style="color:var(--text3);font-size:10px"> USDT</span></div></td>
+        <td class="price-live">0,06266</td>
+        <td class="pct-pos">+10,87%</td>
+        <td class="c-text2">+0,31%</td>
+        <td class="pct-pos">+10,55%</td>
+        <td class="rsi-cell rsi-up" style="font-weight:600">79,9</td>
+        <td style="font-size:11px;color:var(--green)">+0,0050%</td>
+        <td class="c-text2">154,2M</td>
+      </tr>
+      <tr>
+        <td class="rank-num">2</td>
+        <td><div class="asset-name">SAGA<span style="color:var(--text3);font-size:10px"> USDT</span></div></td>
+        <td class="price-live">0,03211</td>
+        <td class="pct-pos">+10,08%</td>
+        <td class="c-text2">+0,31%</td>
+        <td class="pct-pos">+9,77%</td>
+        <td class="rsi-cell rsi-neutral" style="font-weight:600">59,2</td>
+        <td style="font-size:11px;color:var(--green)">+0,0027%</td>
+        <td class="c-text2">255,4M</td>
+      </tr>
+      <tr>
+        <td class="rank-num">3</td>
+        <td><div class="asset-name">PHB<span style="color:var(--text3);font-size:10px"> USDT</span></div></td>
+        <td class="price-live">0,08230</td>
+        <td class="pct-pos">+9,27%</td>
+        <td class="c-text2">+0,31%</td>
+        <td class="pct-pos">+8,96%</td>
+        <td class="rsi-cell rsi-neutral" style="font-weight:600">40,1</td>
+        <td style="font-size:11px;color:var(--red)">-0,0644%</td>
+        <td class="c-text2">28,2M</td>
+      </tr>
+      <tr>
+        <td class="rank-num">4</td>
+        <td><div class="asset-name">USELESS<span style="color:var(--text3);font-size:10px"> USDT</span></div></td>
+        <td class="price-live">0,06770</td>
+        <td class="pct-pos">+7,84%</td>
+        <td class="c-text2">+0,31%</td>
+        <td class="pct-pos">+7,53%</td>
+        <td class="rsi-cell rsi-up" style="font-weight:600">64,4</td>
+        <td style="font-size:11px;color:var(--green)">+0,0050%</td>
+        <td class="c-text2">40,0M</td>
+      </tr>
+      <tr>
+        <td class="rank-num">5</td>
+        <td><div class="asset-name">DYM<span style="color:var(--text3);font-size:10px"> USDT</span></div></td>
+        <td class="price-live">0,02750</td>
+        <td class="pct-pos">+6,63%</td>
+        <td class="c-text2">+0,31%</td>
+        <td class="pct-pos">+6,32%</td>
+        <td class="rsi-cell rsi-up" style="font-weight:600">63,4</td>
+        <td style="font-size:11px;color:var(--green)">+0,0050%</td>
+        <td class="c-text2">41,0M</td>
+      </tr>
+      <tr>
+        <td class="rank-num">6</td>
+        <td><div class="asset-name">TRUTH<span style="color:var(--text3);font-size:10px"> USDT</span></div></td>
+        <td class="price-live">0,02501</td>
+        <td class="pct-pos">+6,42%</td>
+        <td class="c-text2">+0,31%</td>
+        <td class="pct-pos">+6,10%</td>
+        <td class="rsi-cell" style="font-weight:600;color:#f04b4b">96,2</td>
+        <td style="font-size:11px;color:var(--orange)">+0,0445%</td>
+        <td class="c-text2">307,4M</td>
+      </tr>
+      <tr>
+        <td class="rank-num">7</td>
+        <td><div class="asset-name">Q<span style="color:var(--text3);font-size:10px"> USDT</span></div></td>
+        <td class="price-live">0,02299</td>
+        <td class="pct-pos">+6,14%</td>
+        <td class="c-text2">+0,31%</td>
+        <td class="pct-pos">+5,83%</td>
+        <td class="rsi-cell rsi-up" style="font-weight:600">76,3</td>
+        <td style="font-size:11px;color:var(--green)">+0,0327%</td>
+        <td class="c-text2">175,2M</td>
+      </tr>
+      <tr>
+        <td class="rank-num">8</td>
+        <td><div class="asset-name">UB<span style="color:var(--text3);font-size:10px"> USDT</span></div></td>
+        <td class="price-live">0,2251</td>
+        <td class="pct-pos">+5,91%</td>
+        <td class="c-text2">+0,31%</td>
+        <td class="pct-pos">+5,59%</td>
+        <td class="rsi-cell rsi-up" style="font-weight:600">80,5</td>
+        <td style="font-size:11px;color:var(--green)">+0,0050%</td>
+        <td class="c-text2">205,9M</td>
+      </tr>
+      <tr>
+        <td class="rank-num">9</td>
+        <td><div class="asset-name">BB<span style="color:var(--text3);font-size:10px"> USDT</span></div></td>
+        <td class="price-live">0,03739</td>
+        <td class="pct-pos">+5,87%</td>
+        <td class="c-text2">+0,31%</td>
+        <td class="pct-pos">+5,55%</td>
+        <td class="rsi-cell rsi-up" style="font-weight:600">67,3</td>
+        <td style="font-size:11px;color:var(--red)">-0,0920%</td>
+        <td class="c-text2">41,7M</td>
+      </tr>
+      <tr>
+        <td class="rank-num">10</td>
+        <td><div class="asset-name">BILL<span style="color:var(--text3);font-size:10px"> USDT</span></div></td>
+        <td class="price-live">0,1927</td>
+        <td class="pct-pos">+5,04%</td>
+        <td class="c-text2">+0,31%</td>
+        <td class="pct-pos">+4,73%</td>
+        <td class="rsi-cell rsi-neutral" style="font-weight:600">—</td>
+        <td style="font-size:11px;color:var(--green)">+0,0235%</td>
+        <td class="c-text2">629,5M</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+</div><!-- /content -->
+
+<div class="watermark">Painel 2.0 — Mockup Visual</div>
+
+<script>
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function showGatilho(id, btn, cls) {
+  document.querySelectorAll('#p2 [id^="g-"]').forEach(el => el.style.display='none');
+  document.querySelectorAll('.sub-tab').forEach(t => {
+    t.classList.remove('active-long','active-short','active-lat');
+    t.style.borderColor = 'var(--border)';
+    t.style.color = 'var(--text2)';
+  });
+  document.getElementById(id).style.display='block';
+  btn.classList.add(cls);
+}
+</script>
+</body>
+</html>

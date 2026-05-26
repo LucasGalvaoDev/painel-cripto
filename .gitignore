@@ -1,0 +1,42 @@
+# ─── Python ────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.env
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+htmlcov/
+.coverage
+
+# ─── Node / Frontend ───────────────────────────────
+node_modules/
+dist/
+.vite/
+*.local
+
+# ─── IDEs ──────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ─── Docker ────────────────────────────────────────
+*.env.local
+
+# ─── Logs ──────────────────────────────────────────
+*.log
+logs/
+
+# ─── Claude Code ───────────────────────────────────
+.claude/
+
+# ─── Misc ──────────────────────────────────────────
+*.har
